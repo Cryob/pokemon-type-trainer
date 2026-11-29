@@ -41,6 +41,11 @@ I love Pokemon, but I can never remember all of the type matchups for each type.
 - [x] Other game modes with different types of questions
 - [ ] Different difficulty levels for questions and game modes
 
+## Demo
+
+This is the link to my demo video showcasing this project.
+https://drive.google.com/file/d/1jSoM413JoR6m89pyJEWcIRVd2cMRxoS4/view?usp=drive_link
+
 ## Author
 
 Trey Brady, https://github.com/Cryob/
