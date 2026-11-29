@@ -8,7 +8,7 @@ I love Pokemon, but I can never remember all of the type matchups for each type.
 
 ## How It Works
 
-* Takes user input to start test or end program
+* Takes user input to start test, answer questions, and end the program
 * Generates random questions for the user to answer
 * Prints the score and saves it to a file after a run
 
@@ -31,7 +31,7 @@ I love Pokemon, but I can never remember all of the type matchups for each type.
 
 ## Roadmap
 
-* Other game modes with different types of questions
+* ~~Other game modes with different types of questions~~ (COMPLETE)
 * Different difficulty levels for questions and game modes
 
 ## Author
