@@ -5,14 +5,18 @@ public class MainClass
 {
 
     public static Dictionary<String, PokeType> allTypes = new Dictionary<String, PokeType>();
+    public static Dictionary<String, Pokemon> allPokemon = new Dictionary<String, Pokemon>();
 
     public static void Main(string[] args)
     {
         SetUpTypes();
+        SetUpPokemon();
 
         String userInput = "";
 
         int highscore = -1;
+
+        int gamemode = 0;
 
         try
         {
@@ -59,6 +63,28 @@ public class MainClass
             }
 
             userInput = "";
+            Console.Clear();
+
+            while (userInput == "")
+            {
+                Console.WriteLine("Select a game mode");
+                Console.WriteLine("1) Individual Types");
+                Console.WriteLine("2) Individual Pokemon");
+
+                userInput = Console.ReadLine();
+
+                if (userInput != "1" && userInput != "2")
+                {
+                    userInput = "";
+                    Console.Clear();
+                    Console.WriteLine("Invalid Option\n");
+                }
+            }
+
+            if (userInput == "2") { gamemode = 1; }
+            else { gamemode = 0; }
+
+            userInput = "";
 
             // Play Game Loop
 
@@ -66,11 +92,13 @@ public class MainClass
 
             int questionNumber = 1;
             int score = 0;
-            //String correctAnswer = "1";
             
             while (questionNumber <= 10)
             {
-                Question question = GenerateQuestion();
+                Question question;
+
+                if (gamemode == 0) { question = GenerateTypeQuestion(); }
+                else { question = GeneratePokemonQuestion(); }
 
                 while (userInput == "")
                 {
@@ -119,15 +147,15 @@ public class MainClass
         }
     }
 
-    public static Question GenerateQuestion()
+    public static Question GenerateTypeQuestion()
     {
         Random rand = new Random();
 
         int questionType = rand.Next(1, 5);
 
-        int randTypeNumber = rand.Next(0, 18);
+        //int randTypeNumber = rand.Next(0, 18);
 
-        PokeType randomType = allTypes.ElementAt(randTypeNumber).Value;
+        PokeType randomType = allTypes.ElementAt(rand.Next(0, 18)).Value;
 
         String questionText = "";
 
@@ -472,6 +500,196 @@ public class MainClass
                 {
                     answer3 = allTypes.ElementAt(rand.Next(0, 18)).Value.GetName();
                 } while (answer4 == answer3 || answer3 == answer2 || answer3 == answer1 || randomType.GetDefWeaknessesNames().Contains(answer3));
+            }
+        }
+
+        return new Question(questionText, randAnswerChoice.ToString(), answer1, answer2, answer3, answer4);
+    }
+
+    public static Question GeneratePokemonQuestion()
+    {
+        Random rand = new Random();
+
+        int questionType = rand.Next(1, 3);
+
+        Pokemon randomPokemon = allPokemon.ElementAt(rand.Next(0, allPokemon.Count)).Value;
+
+        String questionText = "";
+
+        String answer1 = "";
+        String answer2 = "";
+        String answer3 = "";
+        String answer4 = "";
+
+        int randAnswerChoice = 1;
+
+        if (questionType == 1)  // Defense Strengths
+        {
+            questionText = "What type does " + randomPokemon.GetName() + " resist?";
+
+            PokeType answerType = randomPokemon.GetRandDefStrength();
+
+            randAnswerChoice = rand.Next(1, 5);
+
+            if (randAnswerChoice == 1)
+            {
+                answer1 = answerType.GetName();
+
+                do
+                {
+                    answer2 = allTypes.ElementAt(rand.Next(0, 18)).Value.GetName();
+                } while (answer2 == answer1 || randomPokemon.GetDefStrengthsNames().Contains(answer2));
+
+                do
+                {
+                    answer3 = allTypes.ElementAt(rand.Next(0, 18)).Value.GetName();
+                } while (answer3 == answer2 || answer3 == answer1 || randomPokemon.GetDefStrengthsNames().Contains(answer3));
+
+                do
+                {
+                    answer4 = allTypes.ElementAt(rand.Next(0, 18)).Value.GetName();
+                } while (answer4 == answer3 || answer4 == answer2 || answer4 == answer1 || randomPokemon.GetDefStrengthsNames().Contains(answer4));
+            }
+            else if (randAnswerChoice == 2)
+            {
+                answer2 = answerType.GetName();
+
+                do
+                {
+                    answer1 = allTypes.ElementAt(rand.Next(0, 18)).Value.GetName();
+                } while (answer2 == answer1 || randomPokemon.GetDefStrengthsNames().Contains(answer1));
+
+                do
+                {
+                    answer3 = allTypes.ElementAt(rand.Next(0, 18)).Value.GetName();
+                } while (answer3 == answer2 || answer3 == answer1 || randomPokemon.GetDefStrengthsNames().Contains(answer3));
+
+                do
+                {
+                    answer4 = allTypes.ElementAt(rand.Next(0, 18)).Value.GetName();
+                } while (answer4 == answer3 || answer4 == answer2 || answer4 == answer1 || randomPokemon.GetDefStrengthsNames().Contains(answer4));
+            }
+            else if (randAnswerChoice == 3)
+            {
+                answer3 = answerType.GetName();
+
+                do
+                {
+                    answer1 = allTypes.ElementAt(rand.Next(0, 18)).Value.GetName();
+                } while (answer3 == answer1 || randomPokemon.GetDefStrengthsNames().Contains(answer1));
+
+                do
+                {
+                    answer2 = allTypes.ElementAt(rand.Next(0, 18)).Value.GetName();
+                } while (answer3 == answer2 || answer2 == answer1 || randomPokemon.GetDefStrengthsNames().Contains(answer2));
+
+                do
+                {
+                    answer4 = allTypes.ElementAt(rand.Next(0, 18)).Value.GetName();
+                } while (answer4 == answer3 || answer4 == answer2 || answer4 == answer1 || randomPokemon.GetDefStrengthsNames().Contains(answer4));
+            }
+            else
+            {
+                answer4 = answerType.GetName();
+
+                do
+                {
+                    answer1 = allTypes.ElementAt(rand.Next(0, 18)).Value.GetName();
+                } while (answer4 == answer1 || randomPokemon.GetDefStrengthsNames().Contains(answer1));
+
+                do
+                {
+                    answer2 = allTypes.ElementAt(rand.Next(0, 18)).Value.GetName();
+                } while (answer4 == answer2 || answer2 == answer1 || randomPokemon.GetDefStrengthsNames().Contains(answer2));
+
+                do
+                {
+                    answer3 = allTypes.ElementAt(rand.Next(0, 18)).Value.GetName();
+                } while (answer4 == answer3 || answer3 == answer2 || answer3 == answer1 || randomPokemon.GetDefStrengthsNames().Contains(answer3));
+            }
+        }
+        else  // Defense Weaknesses
+        {
+            questionText = "What type is strong against " + randomPokemon.GetName() + "?";
+            PokeType answerType = randomPokemon.GetRandDefWeakness();
+
+            randAnswerChoice = rand.Next(1, 5);
+
+            if (randAnswerChoice == 1)
+            {
+                answer1 = answerType.GetName();
+
+                do
+                {
+                    answer2 = allTypes.ElementAt(rand.Next(0, 18)).Value.GetName();
+                } while (answer2 == answer1 || randomPokemon.GetDefWeaknessesNames().Contains(answer2));
+
+                do
+                {
+                    answer3 = allTypes.ElementAt(rand.Next(0, 18)).Value.GetName();
+                } while (answer3 == answer2 || answer3 == answer1 || randomPokemon.GetDefWeaknessesNames().Contains(answer3));
+
+                do
+                {
+                    answer4 = allTypes.ElementAt(rand.Next(0, 18)).Value.GetName();
+                } while (answer4 == answer3 || answer4 == answer2 || answer4 == answer1 || randomPokemon.GetDefWeaknessesNames().Contains(answer4));
+            }
+            else if (randAnswerChoice == 2)
+            {
+                answer2 = answerType.GetName();
+
+                do
+                {
+                    answer1 = allTypes.ElementAt(rand.Next(0, 18)).Value.GetName();
+                } while (answer2 == answer1 || randomPokemon.GetDefWeaknessesNames().Contains(answer1));
+
+                do
+                {
+                    answer3 = allTypes.ElementAt(rand.Next(0, 18)).Value.GetName();
+                } while (answer3 == answer2 || answer3 == answer1 || randomPokemon.GetDefWeaknessesNames().Contains(answer3));
+
+                do
+                {
+                    answer4 = allTypes.ElementAt(rand.Next(0, 18)).Value.GetName();
+                } while (answer4 == answer3 || answer4 == answer2 || answer4 == answer1 || randomPokemon.GetDefWeaknessesNames().Contains(answer4));
+            }
+            else if (randAnswerChoice == 3)
+            {
+                answer3 = answerType.GetName();
+
+                do
+                {
+                    answer1 = allTypes.ElementAt(rand.Next(0, 18)).Value.GetName();
+                } while (answer3 == answer1 || randomPokemon.GetDefWeaknessesNames().Contains(answer1));
+
+                do
+                {
+                    answer2 = allTypes.ElementAt(rand.Next(0, 18)).Value.GetName();
+                } while (answer3 == answer2 || answer2 == answer1 || randomPokemon.GetDefWeaknessesNames().Contains(answer2));
+
+                do
+                {
+                    answer4 = allTypes.ElementAt(rand.Next(0, 18)).Value.GetName();
+                } while (answer4 == answer3 || answer4 == answer2 || answer4 == answer1 || randomPokemon.GetDefWeaknessesNames().Contains(answer4));
+            }
+            else
+            {
+                answer4 = answerType.GetName();
+
+                do
+                {
+                    answer1 = allTypes.ElementAt(rand.Next(0, 18)).Value.GetName();
+                } while (answer4 == answer1 || randomPokemon.GetDefWeaknessesNames().Contains(answer1));
+
+                do
+                {
+                    answer2 = allTypes.ElementAt(rand.Next(0, 18)).Value.GetName();
+                } while (answer4 == answer2 || answer2 == answer1 || randomPokemon.GetDefWeaknessesNames().Contains(answer2));
+
+                do
+                {
+                    answer3 = allTypes.ElementAt(rand.Next(0, 18)).Value.GetName();
+                } while (answer4 == answer3 || answer3 == answer2 || answer3 == answer1 || randomPokemon.GetDefWeaknessesNames().Contains(answer3));
             }
         }
 
@@ -1013,7 +1231,7 @@ public class MainClass
 
         allTypes.TryGetValue("Fighting", out defWeaknesses[0]);
         allTypes.TryGetValue("Bug", out defWeaknesses[1]);
-        allTypes.TryGetValue("Fairy", out defWeaknesses[1]);
+        allTypes.TryGetValue("Fairy", out defWeaknesses[2]);
 
         allTypes.TryGetValue("Dark", out type);
         type.SetAtkStrengths(atkStrengths);
@@ -1056,4 +1274,39 @@ public class MainClass
         String path = "highscore.txt";
         File.WriteAllText(path, highscore.ToString());
     }
+
+    public static void SetUpPokemon()
+    {
+        allPokemon.TryAdd("Charizard", new Pokemon("Charizard", allTypes["Fire"], allTypes["Flying"]));
+        allPokemon.TryAdd("Blastoise", new Pokemon("Blastoise", allTypes["Water"]));
+        allPokemon.TryAdd("Venusaur", new Pokemon("Venusaur", allTypes["Grass"], allTypes["Poison"]));
+        allPokemon.TryAdd("Butterfree", new Pokemon("Butterfree", allTypes["Bug"], allTypes["Flying"]));
+        allPokemon.TryAdd("Pikachu", new Pokemon("Pikachu", allTypes["Electric"]));
+        allPokemon.TryAdd("Golem", new Pokemon("Golem", allTypes["Rock"], allTypes["Ground"]));
+        allPokemon.TryAdd("Lapras", new Pokemon("Lapras", allTypes["Water"], allTypes["Ice"]));
+        allPokemon.TryAdd("Aerodactyl", new Pokemon("Aerodactyl", allTypes["Rock"], allTypes["Flying"]));
+        allPokemon.TryAdd("Articuno", new Pokemon("Articuno", allTypes["Ice"], allTypes["Flying"]));
+        allPokemon.TryAdd("Zapdos", new Pokemon("Zapdos", allTypes["Electric"], allTypes["Flying"]));
+        allPokemon.TryAdd("Moltres", new Pokemon("Moltres", allTypes["Fire"], allTypes["Flying"]));
+        allPokemon.TryAdd("Honchkrow", new Pokemon("Honchkrow", allTypes["Dark"], allTypes["Flying"]));
+        allPokemon.TryAdd("Tyranitar", new Pokemon("Tyranitar", allTypes["Rock"], allTypes["Dark"]));
+        allPokemon.TryAdd("Flaafy", new Pokemon("Flaafy", allTypes["Electric"]));
+        allPokemon.TryAdd("Magcargo", new Pokemon("Magcargo", allTypes["Fire"], allTypes["Rock"]));
+        allPokemon.TryAdd("Piloswine", new Pokemon("Piloswine", allTypes["Ice"], allTypes["Ground"]));
+        allPokemon.TryAdd("Abomasnow", new Pokemon("Abomasnow", allTypes["Grass"], allTypes["Ice"]));
+        allPokemon.TryAdd("Metagross", new Pokemon("Metagross", allTypes["Steel"], allTypes["Psychic"]));
+        allPokemon.TryAdd("Alcremie", new Pokemon("Alcremie", allTypes["Fairy"]));
+        allPokemon.TryAdd("Dialga", new Pokemon("Dialga", allTypes["Steel"], allTypes["Dragon"]));
+        allPokemon.TryAdd("Palkia", new Pokemon("Palkia", allTypes["Water"], allTypes["Dragon"]));
+        allPokemon.TryAdd("Ludicolo", new Pokemon("Ludicolo", allTypes["Water"], allTypes["Grass"]));
+        allPokemon.TryAdd("Gardevoir", new Pokemon("Gardevoir", allTypes["Psychic"], allTypes["Fairy"]));
+        allPokemon.TryAdd("Gallade", new Pokemon("Gallade", allTypes["Psychic"], allTypes["Fighting"]));
+        allPokemon.TryAdd("Salamence", new Pokemon("Salamence", allTypes["Dragon"], allTypes["Flying"]));
+        allPokemon.TryAdd("Poltchageist", new Pokemon("Poltchageist", allTypes["Grass"], allTypes["Ghost"]));
+        allPokemon.TryAdd("Gengar", new Pokemon("Gengar", allTypes["Ghost"], allTypes["Poison"]));
+        allPokemon.TryAdd("Gothitelle", new Pokemon("Gothitelle", allTypes["Psychic"]));
+        allPokemon.TryAdd("Incineroar", new Pokemon("Incineroar", allTypes["Fire"], allTypes["Dark"]));
+        allPokemon.TryAdd("Annihilape", new Pokemon("Annihilape", allTypes["Fighting"], allTypes["Ghost"]));
+    }
+
 }
