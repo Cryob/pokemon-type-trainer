@@ -21,8 +21,8 @@ I love Pokemon, but I can never remember all of the type matchups for each type.
 
 ## Setup
 
-1. Install Visual Studio Community (https://visualstudio.microsoft.com/downloads/) with .NET desktop development workload
-2. Clone the repo with git clone
+1. Install Visual Studio (https://visualstudio.microsoft.com/downloads/) with .NET desktop development workload
+2. Clone the repo with the command: git clone https://github.com/Cryob/pokemon-type-trainer
 3. Open Visual Studio and click on the "Open a Project or Solution" button and select the .sln file in your repo
 4. In Visual Studio, build the project by pressing Ctrl + Shift + B
 
