@@ -17,22 +17,29 @@ I love Pokemon, but I can never remember all of the type matchups for each type.
 ## Tech Stack
 
 - **Language:** C#
+- **Data Storage:** Saves data in files on users machine
 
 ## Setup
 
 1. Install Visual Studio Community (https://visualstudio.microsoft.com/downloads/) with .NET desktop development workload
-2. Clone the repo with git clone or by downloading straight from github
-3. Click on the "Open a Project or Solution" button and select the .sln file in your repo
+2. Clone the repo with git clone
+3. Open Visual Studio and click on the "Open a Project or Solution" button and select the .sln file in your repo
 4. In Visual Studio, build the project by pressing Ctrl + Shift + B
 
 ## Usage
 
- Just run the executable in the folder bin/Debug/net10.0/ in your repo
+ Run the executable in the folder bin/Debug/net10.0/ in your repo
+
+ After running the executable, you should see a window appear allowing you to select two options.
+
+ ![Program running example](<docs/CS193_Run.png>)
+
+ The entire program uses keyboard controls, specifically the numbers 1 through 4 to navigate the menus and answer questions.
 
 ## Roadmap
 
-* ~~Other game modes with different types of questions~~ (COMPLETE)
-* Different difficulty levels for questions and game modes
+- [x] Other game modes with different types of questions
+- [ ] Different difficulty levels for questions and game modes
 
 ## Author
 
