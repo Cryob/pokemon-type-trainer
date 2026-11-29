@@ -88,7 +88,7 @@ namespace CSToolsFinal
             }
 
             String types = "";
-            
+
             for (int i = 0; i < defWeaknesses.Length; i++)
             {
                 types += defWeaknesses[i].GetName();
@@ -101,13 +101,6 @@ namespace CSToolsFinal
         public PokeType GetRandAtkStrength()
         {
             Random rand = new Random();
-
-            //if (atkStrengths == null)
-            //{
-            //    Console.WriteLine("WAIT STOP");
-            //    Console.WriteLine(name);
-            //    return null;
-            //}
 
             return atkStrengths[rand.Next(0, atkStrengths.Length)];
         }

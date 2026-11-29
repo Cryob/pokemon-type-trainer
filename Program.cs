@@ -63,6 +63,10 @@ public class MainClass
             }
 
             userInput = "";
+
+
+            // Select Game Mode Loop
+
             Console.Clear();
 
             while (userInput == "")
@@ -85,6 +89,7 @@ public class MainClass
             else { gamemode = 0; }
 
             userInput = "";
+
 
             // Play Game Loop
 
@@ -152,13 +157,9 @@ public class MainClass
         Random rand = new Random();
 
         int questionType = rand.Next(1, 5);
-
-        //int randTypeNumber = rand.Next(0, 18);
-
         PokeType randomType = allTypes.ElementAt(rand.Next(0, 18)).Value;
 
         String questionText = "";
-
         String answer1 = "";
         String answer2 = "";
         String answer3 = "";
@@ -177,6 +178,8 @@ public class MainClass
             {
                 answer1 = answerType.GetName();
 
+                // Ensures wrong answers cannot be the same as a right answer or each other
+                // Every question type and answer possibility uses these same algorithm
                 do
                 {
                     answer2 = allTypes.ElementAt(rand.Next(0, 18)).Value.GetName();
@@ -718,6 +721,14 @@ public class MainClass
         allTypes.TryAdd("Fairy", new PokeType("Fairy"));
 
         // Hard code Strengths/Weaknesses (It had to be done somewhere...)
+
+        /*
+         * Sections:
+         * Super Effective Against
+         * Not Very Effective Against
+         * Takes Super Effective Against
+         * Takes Not Very Effetive Against
+        */
 
         // Fire
         PokeType type = null;

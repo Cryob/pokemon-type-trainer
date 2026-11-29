@@ -43,7 +43,7 @@ namespace CSToolsFinal
             List<PokeType> strengths = new List<PokeType>();
             List<PokeType> weaknesses = new List<PokeType>();
             
-            // Add strength only if other type doesn't have that as a weakness
+            // Add strengths only if other type doesn't have that as a weaknesses
             for (int i = 0; i < resistsType1.Length; i++)
             {
                 if (!type2.GetDefWeaknessesNames().Contains(resistsType1[i].GetName()))
@@ -63,7 +63,7 @@ namespace CSToolsFinal
                 }
             }
 
-            // Add weakness only if other type doesn't have that as a strength
+            // Add weaknesses only if other type doesn't have that as a strengths
             for (int i = 0; i < weaknessesType1.Length; i++)
             {
                 if (!type2.GetDefStrengthsNames().Contains(weaknessesType1[i].GetName()))
